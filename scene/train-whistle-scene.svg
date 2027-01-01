@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+<title>Train Whistle — 2D illustrated characters in a detailed toon railway valley</title>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#348bc8"/><stop offset=".65" stop-color="#a8dce5"/><stop offset="1" stop-color="#f7d6a1"/></linearGradient>
+ <linearGradient id="hill" x2="0" y2="1"><stop stop-color="#88b76c"/><stop offset="1" stop-color="#426b45"/></linearGradient>
+ <linearGradient id="brick" x2="0" y2="1"><stop stop-color="#d08458"/><stop offset="1" stop-color="#88462f"/></linearGradient>
+ <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#dfbd83"/><stop offset="1" stop-color="#9d7048"/></linearGradient>
+ <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#3b6398"/><stop offset="1" stop-color="#10254b"/></linearGradient>
+ <linearGradient id="face" x2="0" y2="1"><stop stop-color="#fff0d9"/><stop offset="1" stop-color="#d9a98a"/></linearGradient>
+ <pattern id="plank" width="180" height="92" patternUnits="userSpaceOnUse"><rect width="180" height="92" fill="#bd9362"/><path d="M0 3H180M0 88H180M12 18H168M24 72H155" stroke="#795438" stroke-width="4"/><path d="M35 34q24-13 48 0t55 0M90 58q22-10 42 0" fill="none" stroke="#8c6545" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="#4c392b"/><circle cx="168" cy="80" r="3" fill="#4c392b"/></pattern>
+ <pattern id="brickpat" width="90" height="42" patternUnits="userSpaceOnUse"><rect width="90" height="42" fill="#a9583b"/><path d="M0 1H90M0 41H90M45 1V21M0 21H90M18 21V41" stroke="#e2a078" stroke-width="3"/></pattern>
+ <g id="tree"><path d="M0 0V-130" stroke="#5a402c" stroke-width="17"/><circle cy="-150" r="58" fill="#386d4e" stroke="#254a38" stroke-width="6"/><circle cx="-40" cy="-130" r="35" fill="#60945b"/><circle cx="35" cy="-132" r="39" fill="#77a967"/></g>
+</defs>
+<rect width="1080" height="1920" fill="url(#sky)"/>
+<circle cx="835" cy="330" r="80" fill="#ffedb8" opacity=".9"/>
+<g fill="#fff4df" opacity=".7"><ellipse cx="180" cy="220" rx="125" ry="30"/><ellipse cx="130" cy="200" rx="55" ry="42"/><ellipse cx="205" cy="185" rx="65" ry="44"/><ellipse cx="650" cy="170" rx="100" ry="25"/><ellipse cx="620" cy="150" rx="45" ry="35"/></g>
+<path d="M0 780L140 570 250 690 380 470 520 690 665 510 810 680 930 500 1080 700V1130H0Z" fill="#657f85"/>
+<path d="M0 820L155 640 255 730 380 520 480 720 650 590 780 735 930 565 1080 710V1170H0Z" fill="#435e68"/>
+<path d="M315 610l65-90 50 100-70-20Z M865 640l65-135 50 90 60 80-120-25Z" fill="#e0e6df"/>
+<path d="M0 820Q180 720 360 820T720 790T1080 790V1270H0Z" fill="#6d9b5e"/>
+<path d="M0 920Q180 790 400 880T820 860T1080 850V1290H0Z" fill="url(#hill)"/>
+<use href="#tree" x="75" y="1030"/><use href="#tree" x="170" y="1010" transform="translate(170 1010) scale(.7)"/><use href="#tree" x="950" y="1020"/><use href="#tree" x="1030" y="1040" transform="translate(1030 1040) scale(.7)"/>
+<!-- station -->
+<path d="M65 810L360 590 655 810V1160H65Z" fill="url(#brick)" stroke="#493027" stroke-width="14"/>
+<path d="M40 810L360 565 680 810L645 830 360 625 75 830Z" fill="#273b53" stroke="#1d2d42" stroke-width="14"/>
+<path d="M110 845H610V1150H110Z" fill="url(#brickpat)" opacity=".6"/>
+<path d="M145 900H285V1080H145ZM430 900H570V1080H430Z" fill="#273b4b" stroke="#e4c28d" stroke-width="12"/>
+<path d="M160 915H270V1065H160ZM445 915H555V1065H445Z" fill="#9bd2d7" stroke="#26394a" stroke-width="6"/>
+<path d="M215 915V1065M160 990H270M500 915V1065M445 990H555" stroke="#e8d1a6" stroke-width="7"/>
+<path d="M315 925H405V1160H315Z" fill="#4a3028" stroke="#d9ae79" stroke-width="10"/>
+<path d="M245 770H475V830H245Z" fill="#182e4b" stroke="#4b3027" stroke-width="7"/>
+<text x="360" y="812" text-anchor="middle" font-family="Georgia" font-size="34" font-weight="bold" fill="#f3d28c">VALLEY STATION</text>
+<!-- platform and track -->
+<path d="M0 1120L1080 1050V1510L0 1630Z" fill="url(#wood)" stroke="#69482f" stroke-width="12"/>
+<path d="M0 1160L1080 1090V1490L0 1600Z" fill="url(#plank)" opacity=".7"/>
+<path d="M-60 1370L1140 1220" stroke="#3d3b3a" stroke-width="35"/><path d="M-60 1338L1140 1188M-60 1402L1140 1252" stroke="#b7b9b2" stroke-width="12"/>
+<g stroke="#604732" stroke-width="9"><path d="M40 1320l10 90M160 1305l10 90M280 1290l10 90M400 1275l10 90M520 1260l10 90M640 1245l10 90M760 1230l10 90M880 1215l10 90M1000 1200l10 90"/></g>
+<!-- locomotive and carriage -->
+<g stroke="#15253b" stroke-width="13" stroke-linejoin="round"><path d="M25 1100H330Q380 1100 395 1150V1280H25Z" fill="url(#blue)"/><path d="M50 1120H315V1170H50Z" fill="#426d9d"/><path d="M95 1020H280L320 1100H65Z" fill="#1c355e"/><path d="M125 980H250V1045H125Z" fill="#a9d5d9"/><path d="M35 1200H390" stroke="#e4ad46" stroke-width="18"/><circle cx="115" cy="1270" r="52" fill="#222a34"/><circle cx="115" cy="1270" r="22" fill="#b3a38d"/><circle cx="310" cy="1270" r="52" fill="#222a34"/><circle cx="310" cy="1270" r="22" fill="#b3a38d"/><path d="M190 980V900H240V980" fill="#c9872b"/><path d="M178 900H252" stroke="#f2c15a" stroke-width="15"/></g>
+<g stroke="#16243b" stroke-width="12"><path d="M675 950Q690 900 740 895H1055Q1085 910 1090 950V1190L675 1235Z" fill="url(#blue)"/><path d="M700 980L1065 940" stroke="#e4b34d" stroke-width="12"/><path d="M720 1010L720 1140 795 1132V1002Z M830 995V1120L905 1112V987Z M940 982V1100L1015 1092V975Z" fill="#91cbd3" stroke="#e6d2a6" stroke-width="9"/><path d="M675 1160L1090 1115" stroke="#d59a37" stroke-width="15"/></g>
+<!-- 2D driver character -->
+<g stroke="#211d28" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M295 1320L270 1510 235 1610Q225 1630 195 1638M390 1320L420 1510 460 1600Q475 1620 500 1618" fill="none" stroke-width="28"/>
+ <path d="M245 1030Q220 1060 225 1150L230 1370Q315 1400 405 1370L415 1150Q420 1060 385 1030Z" fill="#18315f" stroke-width="18"/>
+ <path d="M270 1060L310 1045V1370H255Z" fill="#39679e" stroke="none"/><path d="M340 1045V1375" stroke="#f0dfc1" stroke-width="15"/><path d="M235 1200Q320 1220 410 1200" stroke="#d94d40" stroke-width="28"/>
+ <g fill="#efbf52" stroke-width="6"><circle cx="275" cy="1110" r="12"/><circle cx="370" cy="1110" r="12"/><circle cx="275" cy="1155" r="12"/><circle cx="370" cy="1155" r="12"/></g>
+ <path d="M245 1080Q205 1120 190 1200L180 1250M400 1080Q440 1120 450 1190L455 1220" fill="none" stroke-width="25"/><circle cx="178" cy="1255" r="23" fill="#dba989" stroke-width="9"/><circle cx="457" cy="1225" r="23" fill="#dba989" stroke-width="9"/>
+ <path d="M245 825Q260 755 335 750Q420 755 440 835V980Q420 1055 340 1060Q260 1050 235 985Z" fill="#2b2229" stroke-width="18"/><path d="M260 840Q278 780 338 780Q405 785 420 845V970Q400 1025 340 1030Q280 1025 255 970Z" fill="url(#face)" stroke="none"/>
+ <circle cx="242" cy="915" r="27" fill="#dba989" stroke-width="10"/><circle cx="432" cy="915" r="27" fill="#dba989" stroke-width="10"/>
+ <path d="M285 900Q305 883 325 900M355 900Q375 883 395 900" fill="none" stroke-width="11"/><ellipse cx="306" cy="925" rx="13" ry="19" fill="#fff" stroke-width="5"/><ellipse cx="376" cy="925" rx="13" ry="19" fill="#fff" stroke-width="5"/><circle cx="309" cy="929" r="6" fill="#211d28" stroke="none"/><circle cx="379" cy="929" r="6" fill="#211d28" stroke="none"/><path d="M315 975Q342 1000 370 972" fill="none" stroke-width="9"/>
+ <path d="M235 835Q245 760 320 735Q390 720 438 790L455 820Q360 850 235 835Z" fill="#142d5b" stroke-width="17"/><path d="M250 817Q335 830 430 795" fill="none" stroke="#e6b34a" stroke-width="12"/>
+</g>
+<!-- station master -->
+<g stroke="#211d28" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M690 1350L665 1510 645 1600Q635 1625 610 1635M790 1350L820 1515 860 1600Q880 1620 905 1615" fill="none" stroke-width="28"/>
+ <path d="M650 1040Q625 1070 630 1160L635 1370Q730 1400 825 1370L835 1160Q840 1070 805 1040Z" fill="#812f2d" stroke-width="18"/><path d="M650 1200Q735 1220 825 1200" stroke="#e5b64e" stroke-width="15"/>
+ <g fill="#efc66d" stroke-width="6"><circle cx="680" cy="1115" r="11"/><circle cx="785" cy="1115" r="11"/><circle cx="680" cy="1160" r="11"/><circle cx="785" cy="1160" r="11"/></g>
+ <path d="M650 1090L595 1200M820 1090L875 1200" fill="none" stroke-width="24"/><circle cx="590" cy="1210" r="22" fill="#d9a486" stroke-width="9"/><circle cx="880" cy="1210" r="22" fill="#d9a486" stroke-width="9"/>
+ <path d="M650 830Q670 755 740 750Q820 755 840 835V980Q820 1055 740 1060Q660 1050 640 985Z" fill="#30242a" stroke-width="18"/><path d="M665 845Q680 780 740 780Q805 785 820 845V970Q800 1025 740 1030Q680 1025 660 970Z" fill="url(#face)" stroke="none"/>
+ <path d="M685 900Q705 885 725 900M755 900Q775 885 795 900M695 930Q710 920 720 930M765 930Q780 920 790 930" fill="none" stroke-width="11"/><path d="M710 975Q740 1000 775 970" fill="none" stroke-width="10"/>
+ <path d="M640 835Q650 755 730 720Q820 705 855 795L870 830Q770 860 640 835Z" fill="#182d59" stroke-width="17"/><path d="M655 812Q760 828 845 800" fill="none" stroke="#e6b444" stroke-width="13"/>
+</g>
+<!-- foreground crate and paving details -->
+<path d="M910 1310L1040 1290V1480L910 1500Z" fill="#a66e3e" stroke="#503626" stroke-width="10"/><path d="M910 1360L1040 1340M910 1420L1040 1400" stroke="#d6a16a" stroke-width="8"/>
+<path d="M0 1490L1080 1360V1920H0Z" fill="url(#plank)" stroke="#68492f" stroke-width="12"/>
+<path d="M0 1510L1080 1380M0 1730L1080 1600M0 1910L1080 1780" stroke="#6b4a31" stroke-width="7"/>
+<g fill="#497344"><ellipse cx="80" cy="1145" rx="70" ry="20"/><ellipse cx="980" cy="1110" rx="80" ry="20"/></g>
+<g stroke="#315d39" stroke-width="7"><path d="M25 1860l-15-65m15 65l25-78M1040 1820l-10-70m10 70l30-80"/></g>
+</svg>
