@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Train Whistle Environment Only</title>
+<style>html,body{margin:0;background:#18232d;color:white;font:14px system-ui}#stage{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px}figure{margin:0;background:#253746;border:1px solid #53616c;border-radius:8px;overflow:hidden}canvas{display:block;width:100%;height:auto}figcaption{padding:8px 12px;font-weight:600}</style></head><body><main id="stage"></main>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+const W=960,H=540,stage=document.querySelector('#stage');
+const tex=n=>{const t=new THREE.TextureLoader().load('./assets/'+n+'.jpg');t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(4,3);return t};
+const mat=(c)=>new THREE.MeshStandardMaterial({color:c,roughness:.9});
+const brick=new THREE.MeshStandardMaterial({map:tex('brick_wall_07_diff_2k')});
+const wood=new THREE.MeshStandardMaterial({map:tex('wood_planks_diff_2k')});
+const grass=new THREE.MeshStandardMaterial({map:tex('grass_ground_diff_2k')});
+const gravel=new THREE.MeshStandardMaterial({map:tex('rocky_gravel_diff_2k')});
+const plaster=new THREE.MeshStandardMaterial({map:tex('plastered_wall_05_diff_2k')});
+const blue=mat('#1d365c'),gold=mat('#c79643'),roof=mat('#35495c'),glass=mat('#8dc7d2');
+function box(g,m,p,s){let o=new THREE.Mesh(new THREE.BoxGeometry(...s),m);o.position.set(...p);g.add(o);return o}
+function cyl(g,m,p,a,b,h){let o=new THREE.Mesh(new THREE.CylinderGeometry(a,b,h,24),m);o.position.set(...p);g.add(o);return o}
+function tree(g,x,z,s=1){cyl(g,mat('#59402d'),[x,1.4*s,z],.2*s,.28*s,2.8*s);for(const [dx,dy,r,c] of [[0,3.7,1.7,'#47784c'],[.8,3.8,1.2,'#65935a'],[-.7,3.6,1.15,'#386a49']]){let o=new THREE.Mesh(new THREE.IcosahedronGeometry(r*s,2),mat(c));o.position.set(x+dx*s,dy*s,z);g.add(o)}}
+function build(){let s=new THREE.Scene();s.background=new THREE.Color('#9bc8dc');s.fog=new THREE.Fog('#b5c9c8',90,240);s.add(new THREE.HemisphereLight('#e4f3ff','#68775d',2));let sun=new THREE.DirectionalLight('#ffe0ac',3);sun.position.set(-40,70,35);s.add(sun);
+box(s,grass,[0,-1,0],[190,1,180]);
+for(let i=0;i<4;i++){let r=new THREE.Mesh(new THREE.ConeGeometry(35+i*8,28+i*4,7),mat(['#718f91','#627e80','#536e72','#405e64'][i]));r.position.set(-65+i*42,8+i*2,-75-i*14);r.scale.z=1.8;s.add(r)}
+for(let i=0;i<32;i++)tree(s,-90+(i%11)*18,-58-Math.floor(i/11)*20,.65+(i%3)*.16);
+box(s,brick,[-18,7,-5],[34,14,18]);box(s,plaster,[-18,14.2,-5],[35,.6,18]);
+let a=box(s,roof,[-18,16,-8],[38,1.2,12]);a.rotation.z=.18;let b=box(s,roof,[-18,16,-2],[38,1.2,12]);b.rotation.z=-.18;
+for(let x=-30;x<=-6;x+=8){box(s,glass,[x,7.5,4.2],[4.2,6,.2]);box(s,gold,[x,7.5,4.35],[.2,6.4,.15]);box(s,gold,[x,4.5,4.35],[4.4,.2,.15])}
+box(s,brick,[-18,20,-5],[8,10,8]);let cap=new THREE.Mesh(new THREE.ConeGeometry(6,5,4),roof);cap.position.set(-18,27,-5);cap.rotation.y=Math.PI/4;s.add(cap);
+box(s,wood,[0,-.15,8],[130,.5,28]);box(s,gravel,[0,-.45,-12],[150,.7,13]);
+for(let z of [-15.3,-8.7])box(s,mat('#555b60'),[0,-.05,z],[150,.28,.34]);
+for(let x=-70;x<=70;x+=4.5)box(s,mat('#654b36'),[x,-.18,-12],[1.3,.28,9]);
+let train=new THREE.Group();s.add(train);box(train,blue,[5,3,-12],[24,5.2,7]);box(train,blue,[15,5.6,-12],[8,5.5,6]);box(train,gold,[5,5.75,-12],[22,.22,7.1]);cyl(train,blue,[1,6.3,-12],1.8,1.8,4.4);cyl(train,gold,[1,8.6,-12],.55,.55,4.8);
+for(let x of [-3,5,13])for(let z of [-15.6,-8.4]){cyl(train,mat('#20262d'),[x,1.1,z],1.55,1.55,.7);cyl(train,gold,[x,1.1,z-.2],.65,.65,.1)}
+box(train,blue,[-22,3,-12],[22,5.8,7]);box(train,gold,[-22,5.95,-12],[22,.2,7.2]);for(let x=-30;x<=-14;x+=5){box(train,glass,[x,3.8,-8.4],[3.1,2.5,.15]);box(train,gold,[x,3.8,-8.25],[.12,2.8,.1])}
+for(let x of [-42,42]){box(s,mat('#71482d'),[x,1.4,9],[9,.5,2]);box(s,mat('#71482d'),[x,2.2,10],[9,2,.35])}
+for(let x of [-53,53]){cyl(s,mat('#30353a'),[x,5,7],.16,.16,10);let l=new THREE.Mesh(new THREE.SphereGeometry(.8,16,12),mat('#f5c76a'));l.position.set(x,9.5,7);s.add(l)}
+box(s,mat('#8b5a36'),[-35,1.3,12],[3,2.6,3]);box(s,gold,[-35,2.7,12],[3.2,.25,3.2]);return s}
+const scene=build(),shots=[['01 Establishing wide',[75,43,78],[0,5,-10]],['02 Station facade',[-8,18,47],[-18,9,-5]],['03 Locomotive side',[30,13,30],[2,3,-12]],['04 Platform perspective',[-48,12,35],[0,3,-12]],['05 High-angle master',[5,75,65],[0,0,-8]]];
+for(const [name,pos,target] of shots){let f=document.createElement('figure'),c=document.createElement('figcaption');c.textContent=name;f.append(c);stage.append(f);let r=new THREE.WebGLRenderer({antialias:true});r.setSize(W,H);r.outputColorSpace=THREE.SRGBColorSpace;f.append(r.domElement);let cam=new THREE.PerspectiveCamera(42,W/H,.1,500);cam.position.set(...pos);cam.lookAt(...target);r.render(scene,cam)}
+</script></body></html>
