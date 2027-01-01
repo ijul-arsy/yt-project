@@ -1,0 +1,1 @@
+Environment-only preview pass. Characters are intentionally excluded. GitHub Actions downloads real Poly Haven texture maps and renders five camera angles with Three.js + Chromium. Approval is required before character integration.
