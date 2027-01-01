@@ -1,0 +1,32 @@
+name: Train Whistle Scene Preview
+on:
+  push:
+    paths:
+      - 'scripts/build_train_whistle_scene.py'
+      - '.github/workflows/train-whistle-scene-preview.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+jobs:
+  render-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender and FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender
+      - name: Render detailed scene preview
+        run: |
+          mkdir -p out
+          blender -b -t 2 --python scripts/build_train_whistle_scene.py
+      - name: Upload scene and preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: train-whistle-scene-preview-v1
+          path: |
+            out/train-whistle-scene-preview.png
+            out/train-whistle-scene-v1.blend
+          retention-days: 14
