@@ -1,0 +1,260 @@
+{
+  "project": "train-whistle-short",
+  "version": "1.0.0",
+  "stage": "asset-preparation-and-animatic",
+  "approval_gates": {
+    "storyboard_v1": "approved_by_user",
+    "asset_manifest": "in_preparation",
+    "animatic_preview": "pending",
+    "final_render": "requires_user_approval"
+  },
+  "visual_direction": {
+    "world": "stylized_3D_toon_environment",
+    "characters": "2D_characters_in_3D_toon_world",
+    "render_format": "vertical_9_16",
+    "quality_rule": "Every visible region of every shot must have intentional environment design and detail. No empty backgrounds or crude placeholder blocks in final output."
+  },
+  "reference_policy": {
+    "user_images_are": "visual_references_with_scoped_roles_not_complete_scenes",
+    "required_classification": [
+      "primary_asset",
+      "secondary_asset",
+      "style_reference",
+      "environment_reference"
+    ],
+    "rule": "A reference image of one object must never be interpreted as a complete scene. GPT must design and code the surrounding environment."
+  },
+  "user_references": [
+    {
+      "id": "REF-TRAIN-01",
+      "role": "primary_asset",
+      "scope": "steam locomotive design",
+      "notes": "Several vintage steam locomotive variations; choose one consistent dark navy locomotive with brass trim as the hero train. Preserve recognizable silhouette and wheel arrangement."
+    },
+    {
+      "id": "REF-CARRIAGE-01",
+      "role": "secondary_asset",
+      "scope": "passenger and luggage carriage design",
+      "notes": "Vintage dark-blue passenger/luggage carriages with gold lining; use as train consist references."
+    },
+    {
+      "id": "REF-WHISTLE-01",
+      "role": "primary_asset",
+      "scope": "conductor whistle prop",
+      "notes": "Small bright-blue handheld whistle; visible in the platform gag."
+    },
+    {
+      "id": "REF-TRACK-01",
+      "role": "environment_reference",
+      "scope": "railway track and ballast",
+      "notes": "Use as track construction reference only; adapt to stylized story world."
+    },
+    {
+      "id": "REF-STATION-01",
+      "role": "primary_asset",
+      "scope": "small valley railway station architecture",
+      "notes": "Warm brick station with tower, pitched roofs, arched windows and platform."
+    },
+    {
+      "id": "REF-CRATE-01",
+      "role": "secondary_asset",
+      "scope": "wooden crate prop",
+      "notes": "Aged plank crate with metal corner brackets; used as a small platform prop."
+    },
+    {
+      "id": "REF-TREE-01",
+      "role": "environment_reference",
+      "scope": "tree foliage and trunk",
+      "notes": "Use as vegetation reference; create varied tree silhouettes and clusters."
+    },
+    {
+      "id": "REF-VALLEY-01",
+      "role": "environment_reference",
+      "scope": "mountain meadow",
+      "notes": "Green alpine meadow, distant rocky slopes, layered tree lines and cloudy sky."
+    },
+    {
+      "id": "REF-VALLEY-02",
+      "role": "environment_reference",
+      "scope": "wide valley composition",
+      "notes": "Use for valley depth, distant hills, scattered structures and atmospheric perspective."
+    },
+    {
+      "id": "REF-BUILDINGS-01",
+      "role": "style_reference",
+      "scope": "architectural variety",
+      "notes": "Use only for architectural detail inspiration; do not introduce modern skyscrapers into the rural station setting."
+    }
+  ],
+  "scene_environment": {
+    "location": "small historic railway station in a broad green mountain valley",
+    "foreground": [
+      "platform paving with seams and edge markers",
+      "rail tracks with sleepers, fasteners and ballast",
+      "small grass tufts and weeds at track edges"
+    ],
+    "midground": [
+      "station building with brick/plaster variation, roof tiles, gutters, doors, windows and signs",
+      "platform lamps, benches, timetable board, luggage details",
+      "locomotive and connected carriages",
+      "crate used by the young driver"
+    ],
+    "background": [
+      "layered mountain ridges",
+      "sloping meadows",
+      "dense and sparse tree groups",
+      "distant rural buildings",
+      "cloud layers and atmospheric depth"
+    ],
+    "micro_detail": [
+      "weathering around masonry",
+      "wood grain",
+      "paint variation on train",
+      "metal fasteners",
+      "window reflections",
+      "gravel size variation",
+      "vegetation variation"
+    ]
+  },
+  "polyhaven_asset_search": [
+    {
+      "purpose": "station masonry",
+      "type": "textures",
+      "search_terms": [
+        "aged brick wall",
+        "plaster wall",
+        "weathered stone"
+      ],
+      "resolution_target": "2K"
+    },
+    {
+      "purpose": "platform paving",
+      "type": "textures",
+      "search_terms": [
+        "concrete floor",
+        "stone paving"
+      ],
+      "resolution_target": "2K"
+    },
+    {
+      "purpose": "track ballast and terrain",
+      "type": "textures",
+      "search_terms": [
+        "gravel ground",
+        "rock ground",
+        "soil"
+      ],
+      "resolution_target": "2K"
+    },
+    {
+      "purpose": "wooden crate and station trim",
+      "type": "textures",
+      "search_terms": [
+        "aged wood",
+        "painted wood"
+      ],
+      "resolution_target": "2K"
+    },
+    {
+      "purpose": "metal locomotive details",
+      "type": "textures",
+      "search_terms": [
+        "painted metal",
+        "worn metal"
+      ],
+      "resolution_target": "2K"
+    },
+    {
+      "purpose": "meadow and hills",
+      "type": "textures",
+      "search_terms": [
+        "grass",
+        "meadow",
+        "rock"
+      ],
+      "resolution_target": "2K"
+    },
+    {
+      "purpose": "lighting and sky",
+      "type": "hdris",
+      "search_terms": [
+        "mountain cloudy",
+        "overcast outdoor",
+        "soft daylight"
+      ],
+      "resolution_target": "4K"
+    }
+  ],
+  "procedural_geometry_required": [
+    "complete_station_building",
+    "platform_and_platform_furniture",
+    "railway_tracks_sleepers_and_ballast",
+    "layered_valley_terrain_and_mountains",
+    "tree_clusters_bushes_and_ground_cover",
+    "distant_rural_buildings",
+    "locomotive_and_carriage_geometry_if_no_usable_model_is_found",
+    "crate_and_small_station_props"
+  ],
+  "story_beats": [
+    {
+      "beat": 1,
+      "vo": "Di stasiun kecil di tengah lembah...",
+      "visual": "Wide establishing shot reveals the complete station, valley, railway and train."
+    },
+    {
+      "beat": 2,
+      "vo": "Ia mengangkat peluit...",
+      "visual": "Medium shot of young driver raising whistle with exaggerated confidence."
+    },
+    {
+      "beat": 3,
+      "vo": "Yang keluar cuma bunyi kecil: piip.",
+      "visual": "Close-up whistle and restrained reaction; comedic pause."
+    },
+    {
+      "beat": 4,
+      "vo": "Bosnya menahan tawa...",
+      "visual": "Driver stands on crate and conducts an exaggerated pre-blow pose; boss watches."
+    },
+    {
+      "beat": 5,
+      "vo": "Piiip! Semua orang di peron menoleh...",
+      "visual": "Reaction sequence: passengers turn, ticket window opens, birds lift from roof."
+    },
+    {
+      "beat": 6,
+      "vo": "Lihat, Pak. Semua langsung bergerak.",
+      "visual": "Proud driver gestures toward the reacting platform."
+    },
+    {
+      "beat": 7,
+      "vo": "Tapi keretanya masih di situ.",
+      "visual": "Boss points out the stationary locomotive; hold for deadpan timing."
+    },
+    {
+      "beat": 8,
+      "vo": "Rupanya ia meniup peluit kondektur.",
+      "visual": "Driver realizes the mistake and looks from whistle toward locomotive."
+    },
+    {
+      "beat": 9,
+      "vo": "Ia naik ke lokomotif... Piip.",
+      "visual": "Driver boards locomotive and gives a small, correct signal."
+    },
+    {
+      "beat": 10,
+      "vo": "Kali ini keretanya melaju...",
+      "visual": "Train departs through the detailed valley; birds lift again and boss reacts."
+    }
+  ],
+  "quality_checks": [
+    "No shot may contain an empty or unfinished background.",
+    "No primitive placeholder blocks in final render.",
+    "Primary assets and environment must receive comparable detail attention.",
+    "Reference scope must be respected; object references do not replace environment design.",
+    "Train continuity, carriage order, station layout and character screen direction must remain consistent.",
+    "Check materials, scale, contact shadows, lighting, camera framing and visual clutter in animatic preview.",
+    "Final render remains blocked until user approves the animatic preview."
+  ],
+  "polyhaven_credit": "3D assets and materials from Poly Haven (https://polyhaven.com), free and CC0."
+}
