@@ -103,20 +103,45 @@ for z in [.12,.45,.78]:
 for i in range(60):
  x=-18+(i*3.91)%36; y=-5-(i*1.37)%8
  uv("Meadow flower and grass clump",(x,y,-.12),(.22,.18,.25),leaf)
-# 2D cutout stylized people: flat layered planes facing camera at y=-3
-skin=mat("Character warm skin",(.65,.37,.22)); coat=mat("Driver dark coat",(.025,.035,.055)); red=mat("Boss burgundy coat",(.25,.045,.035))
-def person(name,x,y,ma,scale=1):
- # 2D plane-like body with round head, limbs; facing camera
- cube(name+" torso",(x,y,1.45*scale),(.68*scale,.16,.95*scale),ma,.12)
- uv(name+" head",(x,y-.02,2.18*scale),(.34*scale,.22*scale,.36*scale),skin)
- beam(name+" left leg",(x-.18*scale,y,1.0*scale),(x-.25*scale,y,.18),.09*scale,coat)
- beam(name+" right leg",(x+.18*scale,y,1.0*scale),(x+.25*scale,y,.18),.09*scale,coat)
- beam(name+" left arm",(x-.3*scale,y,1.75*scale),(x-.58*scale,y-.02,1.35*scale),.08*scale,ma)
- beam(name+" right arm",(x+.3*scale,y,1.75*scale),(x+.55*scale,y-.02,1.4*scale),.08*scale,ma)
-person("Young train driver",-5,-3.1,coat,1.05)
-person("Station master",5,-3.1,red,1.0)
-# whistle accent in driver's hand
-beam("Bright blue conductor whistle",(-4.45,-3.18,1.55),(-4.05,-3.18,1.62),.075,mat("Whistle vivid blue",(.02,.28,.9),.25,.5))
+# 2D illustrated cutout characters: flat graphic silhouettes facing the camera.
+# Character art is intentionally separate from the 3D environment.
+outline=mat("Ink outline - near black",(.035,.025,.04),.95)
+skin=mat("Warm illustrated skin",(.92,.68,.48)); coat=mat("Driver midnight coat",(.025,.055,.14)); red=mat("Station master wine coat",(.48,.055,.045))
+white=mat("Warm ivory shirt",(.96,.9,.72)); eye=mat("Ink facial features",(.025,.018,.025))
+def flat_disc(name,x,y,z,rx,rz,ma,depth=.025):
+    o=uv(name,(x,y,z),(rx,depth,rz),ma); return o
+def flat_poly(name,pts,y,ma):
+    verts=[(x,y,z) for x,z in pts]; mesh=bpy.data.meshes.new(name+" mesh"); mesh.from_pydata(verts,[],[list(range(len(verts)))]); mesh.materials.append(ma)
+    ob=bpy.data.objects.new(name,mesh); bpy.context.collection.objects.link(ob)
+    # Turn the illustrated plane toward the camera while preserving vertical.
+    ob.rotation_euler[2]=math.radians(153.435); return ob
+def stroke(name,pts,y,ma,width=.055):
+    cu=bpy.data.curves.new(name,"CURVE"); cu.dimensions="3D"; cu.bevel_depth=width; cu.bevel_resolution=3
+    sp=cu.splines.new("POLY"); sp.points.add(len(pts)-1)
+    for p,(x,z) in zip(sp.points,pts): p.co=(x,y,z,1)
+    ob=bpy.data.objects.new(name,cu); bpy.context.collection.objects.link(ob); ob.data.materials.append(ma)
+def person(name,x,y,uniform,scale=1,hat=False):
+    # Thick ink contour, flat filled body, oversized expressive face and separate limbs.
+    stroke(name+" legs ink",[(x-.16*scale,.95*scale),(x-.23*scale,.18),(x-.28*scale,.10),(x-.38*scale,.12)],y,outline,.075*scale)
+    stroke(name+" legs ink",[(x+.16*scale,.95*scale),(x+.23*scale,.18),(x+.32*scale,.12)],y,outline,.075*scale)
+    stroke(name+" arms ink",[(x-.30*scale,1.82*scale),(x-.52*scale,1.48*scale),(x-.56*scale,1.22*scale)],y,outline,.075*scale)
+    stroke(name+" arms ink",[(x+.30*scale,1.82*scale),(x+.53*scale,1.48*scale),(x+.58*scale,1.35*scale)],y,outline,.075*scale)
+    flat_poly(name+" torso ink",[(x-.34*scale,.98*scale),(x+.34*scale,.98*scale),(x+.39*scale,1.78*scale),(x+.25*scale,1.95*scale),(x-.25*scale,1.95*scale),(x-.39*scale,1.78*scale)],y-.04,outline)
+    flat_poly(name+" uniform fill",[(x-.29*scale,1.02*scale),(x+.29*scale,1.02*scale),(x+.33*scale,1.76*scale),(x+.22*scale,1.88*scale),(x-.22*scale,1.88*scale),(x-.33*scale,1.76*scale)],y-.075,uniform)
+    flat_disc(name+" head ink",x,y-.09,2.27*scale,.43*scale,.45*scale,outline)
+    flat_disc(name+" face",x,y-.13,2.29*scale,.365*scale,.385*scale,skin)
+    # eyes and brows are intentionally graphic, not realistic 3D features
+    for dx in [-.14,.14]:
+        flat_disc(name+" eye",x+dx*scale,y-.19,2.34*scale,.045*scale,.075*scale,eye,.018)
+        stroke(name+" brow",[(x+(dx-.06)*scale,2.48*scale),(x+(dx+.045)*scale,2.50*scale)],y-.21,outline,.025*scale)
+    stroke(name+" smile",[(x-.10*scale,2.13*scale),(x,2.09*scale),(x+.10*scale,2.13*scale)],y-.22,outline,.018*scale)
+    if hat:
+        flat_poly(name+" cap ink",[(x-.43*scale,2.55*scale),(x-.28*scale,2.83*scale),(x+.22*scale,2.84*scale),(x+.43*scale,2.58*scale)],y-.16,outline)
+        flat_poly(name+" cap fill",[(x-.37*scale,2.58*scale),(x-.25*scale,2.78*scale),(x+.20*scale,2.79*scale),(x+.37*scale,2.60*scale)],y-.19,gold)
+person("Young train driver",-5,-3.1,coat,1.05,True)
+person("Station master",5,-3.1,red,1.0,False)
+# whistle prop: bright blue, deliberately readable against the illustrated hand.
+beam("Bright blue conductor whistle",(-4.45,-3.25,1.55),(-4.05,-3.25,1.62),.075,mat("Whistle vivid blue",(.02,.28,.9),.25,.5))
 # clouds
 for i in range(12):
  x=-18+i*3.3; z=10+sin(i*2)*1.2
