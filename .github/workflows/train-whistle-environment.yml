@@ -1,0 +1,39 @@
+name: Train Whistle Environment Only Preview
+on:
+  push:
+    paths:
+      - 'scene/environment/**'
+      - 'scripts/render-environment.mjs'
+      - '.github/workflows/train-whistle-environment.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render-environment:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser renderer
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Download actual texture maps
+        run: |
+          mkdir -p scene/environment/assets
+          base='https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k'
+          curl -fL "$base/brick_wall_07/brick_wall_07_diff_2k.jpg" -o scene/environment/assets/brick_wall_07_diff_2k.jpg
+          curl -fL "$base/plastered_wall_05/plastered_wall_05_diff_2k.jpg" -o scene/environment/assets/plastered_wall_05_diff_2k.jpg
+          curl -fL "$base/wood_planks/wood_planks_diff_2k.jpg" -o scene/environment/assets/wood_planks_diff_2k.jpg
+          curl -fL "$base/grass_ground/grass_ground_diff_2k.jpg" -o scene/environment/assets/grass_ground_diff_2k.jpg
+          curl -fL "$base/rocky_gravel/rocky_gravel_diff_2k.jpg" -o scene/environment/assets/rocky_gravel_diff_2k.jpg
+      - name: Render five camera angles
+        run: node scripts/render-environment.mjs
+      - name: Upload PNG previews
+        uses: actions/upload-artifact@v4
+        with:
+          name: train-whistle-environment-only-v1
+          path: out/environment-*.png
+          retention-days: 14
