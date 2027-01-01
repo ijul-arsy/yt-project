@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<environmentManifest version="1.0" project="train-whistle" stage="environment-only">
+ <render width="960" height="540" previewShots="5" format="png" engine="Three.js WebGL"/>
+ <characters included="false"/>
+ <reference id="R01" role="locomotive" source="user vintage navy steam locomotive"/>
+ <reference id="R02" role="carriages" source="user dark blue gold passenger carriages"/>
+ <reference id="R03" role="track" source="user railway track and ballast"/>
+ <reference id="R04" role="station" source="user warm brick valley station"/>
+ <reference id="R05" role="landscape" source="user alpine valley meadow mountains"/>
+ <materials><material asset="brick_wall_07"/><material asset="plastered_wall_05"/><material asset="wood_planks"/><material asset="grass_ground"/><material asset="rocky_gravel"/></materials>
+ <shot id="01" name="Establishing wide"/><shot id="02" name="Station facade"/><shot id="03" name="Locomotive side"/><shot id="04" name="Platform perspective"/><shot id="05" name="High-angle master"/>
+ <approvalGate>Do not add characters or render full animation until environment and camera previews are approved.</approvalGate>
+</environmentManifest>
