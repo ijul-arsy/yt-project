@@ -1,0 +1,32 @@
+name: Train Whistle Asset Discovery
+
+on:
+  push:
+    paths:
+      - "scripts/polyhaven-search.mjs"
+      - ".github/workflows/train-whistle-assets.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  discover-polyhaven-assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run Poly Haven search
+        run: node scripts/polyhaven-search.mjs
+      - name: Upload search results
+        uses: actions/upload-artifact@v4
+        with:
+          name: train-whistle-polyhaven-search-results
+          path: projects/train-whistle/assets/polyhaven-search-results.json
+          if-no-files-found: error
+          retention-days: 14
