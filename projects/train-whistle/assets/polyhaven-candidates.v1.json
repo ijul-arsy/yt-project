@@ -1,0 +1,108 @@
+{
+  "project": "train-whistle-short",
+  "version": "1.0.0",
+  "source": "Poly Haven API v2 semantic search",
+  "status": "candidate_shortlist_not_yet_downloaded",
+  "license": "CC0",
+  "selection_policy": "Candidates are ranked by API similarity and must be visually reviewed before integration. Prefer stylized-compatible surfaces and avoid overly photorealistic scale/detail.",
+  "assets": [
+    {
+      "purpose": "station masonry",
+      "type": "textures",
+      "candidates": [
+        {"slug":"brick_wall_07","score":0.7291},
+        {"slug":"brick_wall_13","score":0.7291},
+        {"slug":"brick_wall_10","score":0.7092}
+      ],
+      "intended_use": "warm brick station walls, selectively blended with plaster"
+    },
+    {
+      "purpose": "station plaster",
+      "type": "textures",
+      "candidates": [
+        {"slug":"plastered_wall_05","score":0.8041},
+        {"slug":"plastered_wall_02","score":0.7964},
+        {"slug":"plastered_wall","score":0.7941}
+      ],
+      "intended_use": "upper facade and architectural trim"
+    },
+    {
+      "purpose": "platform paving",
+      "type": "textures",
+      "candidates": [
+        {"slug":"patterned_paving_02","score":0.7138},
+        {"slug":"pavement_02","score":0.6994},
+        {"slug":"rectangular_paving","score":0.6975}
+      ],
+      "intended_use": "platform surface; tune roughness and color for toon look"
+    },
+    {
+      "purpose": "track ballast",
+      "type": "textures",
+      "candidates": [
+        {"slug":"rocky_gravel","score":0.6263},
+        {"slug":"gravel_ground_01","score":0.6141},
+        {"slug":"gravel_floor_03","score":0.604}
+      ],
+      "intended_use": "ballast bed between and around sleepers"
+    },
+    {
+      "purpose": "valley terrain",
+      "type": "textures",
+      "candidates": [
+        {"slug":"grass_ground","score":0.6529},
+        {"slug":"leafy_grass","score":0.6437},
+        {"slug":"sparse_grass","score":0.63}
+      ],
+      "intended_use": "meadow terrain and embankments"
+    },
+    {
+      "purpose": "crate and station trim",
+      "type": "textures",
+      "candidates": [
+        {"slug":"old_wooden_floor_02","score":0.7407},
+        {"slug":"wood_planks","score":0.7368},
+        {"slug":"old_wooden_floor_03","score":0.7363}
+      ],
+      "intended_use": "crate planks, benches and timber details"
+    },
+    {
+      "purpose": "locomotive metal",
+      "type": "textures",
+      "candidates": [
+        {"slug":"green_metal_rust","score":0.685},
+        {"slug":"rusty_metal_02","score":0.6761},
+        {"slug":"rusty_metal_07","score":0.6508}
+      ],
+      "intended_use": "subtle weathering only; hero locomotive remains dark navy with brass trim"
+    },
+    {
+      "purpose": "valley daylight",
+      "type": "hdris",
+      "candidates": [
+        {"slug":"fouriesburg_mountain_cloudy","score":0.7168},
+        {"slug":"table_mountain_2","score":0.6716},
+        {"slug":"kiara_1_dawn","score":0.6899}
+      ],
+      "intended_use": "test daylight environment lighting and background mood"
+    },
+    {
+      "purpose": "soft outdoor lighting",
+      "type": "hdris",
+      "candidates": [
+        {"slug":"rogland_overcast","score":0.7521},
+        {"slug":"overcast_soil_puresky","score":0.7496},
+        {"slug":"kloofendal_overcast_puresky","score":0.7295}
+      ],
+      "intended_use": "soft key/fill lighting; compare against mountain cloudy HDRI"
+    }
+  ],
+  "next_steps": [
+    "Review candidate thumbnails and metadata",
+    "Download selected texture maps and HDRI files with their required dependencies",
+    "Build the complete station, platform, railway, train, valley and foliage scene",
+    "Create 2D character assets separately and integrate them into the 3D toon world",
+    "Render low-resolution animatic preview for user approval"
+  ],
+  "attribution": "Powered by Poly Haven API; Poly Haven assets are CC0."
+}
