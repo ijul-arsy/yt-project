@@ -128,7 +128,7 @@ ld=bpy.data.lights.new("Large soft sun","AREA"); lo=bpy.data.objects.new("Large 
 # camera
 camd=bpy.data.cameras.new("Vertical cinematic camera"); cam=bpy.data.objects.new("Vertical cinematic camera",camd); bpy.context.collection.objects.link(cam)
 cam.location=(12,-24,12); target=Vector((0,3,2.4)); cam.rotation_euler=(target-Vector(cam.location)).to_track_quat('-Z','Y').to_euler(); camd.lens=48; bpy.context.scene.camera=cam
-scene=bpy.context.scene; scene.render.engine='BLENDER_EEVEE_NEXT'; scene.eevee.taa_render_samples=32
+scene=bpy.context.scene; scene.render.engine='BLENDER_EEVEE'; scene.eevee.taa_render_samples=32
 scene.render.resolution_x=720; scene.render.resolution_y=1280; scene.render.resolution_percentage=100
 scene.render.image_settings.file_format='PNG'; scene.render.filepath=os.path.join(OUT,"train-whistle-scene-preview.png")
 scene.view_settings.view_transform='AgX'
