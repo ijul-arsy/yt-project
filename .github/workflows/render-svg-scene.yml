@@ -1,0 +1,30 @@
+name: Render Train Whistle SVG Scene
+on:
+  push:
+    paths:
+      - 'scene/train-whistle-scene.svg'
+      - '.github/workflows/render-svg-scene.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+jobs:
+  render-svg:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install SVG renderer
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y librsvg2-bin
+      - name: Render 1080x1920 PNG from SVG XML
+        run: |
+          mkdir -p out
+          rsvg-convert -w 1080 -h 1920 scene/train-whistle-scene.svg -o out/train-whistle-scene.png
+          test -s out/train-whistle-scene.png
+      - name: Upload PNG preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: train-whistle-svg-preview
+          path: out/train-whistle-scene.png
+          retention-days: 14
