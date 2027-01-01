@@ -67,4 +67,89 @@
 <path d="M0 1510L1080 1380M0 1730L1080 1600M0 1910L1080 1780" stroke="#6b4a31" stroke-width="7"/>
 <g fill="#497344"><ellipse cx="80" cy="1145" rx="70" ry="20"/><ellipse cx="980" cy="1110" rx="80" ry="20"/></g>
 <g stroke="#315d39" stroke-width="7"><path d="M25 1860l-15-65m15 65l25-78M1040 1820l-10-70m10 70l30-80"/></g>
+
+<!-- V2 DETAIL PASS: layered station dressing, lighting accents, railway hardware, foliage and character props -->
+<g id="station-detail-pass" stroke-linejoin="round">
+  <!-- masonry corner quoins and lintels -->
+  <g fill="none" stroke="#e7ad7c" stroke-width="8" opacity=".75">
+    <path d="M78 835V1145M642 835V1145M125 865H300M420 865H595"/>
+    <path d="M145 890Q215 860 285 890M430 890Q500 860 570 890"/>
+  </g>
+  <!-- warm interior window glow -->
+  <g fill="#ffe4a4" opacity=".22"><path d="M165 920H268V1055H165Z"/><path d="M450 920H553V1055H450Z"/></g>
+  <g stroke="#f6dca5" stroke-width="5" fill="none" opacity=".7">
+    <path d="M172 930L263 1048M260 930L172 1048M457 930L548 1048M545 930L457 1048"/>
+  </g>
+  <!-- wall-mounted station lamps -->
+  <g stroke="#342a27" stroke-width="8">
+    <path d="M105 865V900M615 865V900" fill="none"/>
+    <path d="M87 900Q105 875 123 900L118 930H92Z" fill="#e9b34d"/>
+    <path d="M597 900Q615 875 633 900L628 930H602Z" fill="#e9b34d"/>
+  </g>
+  <g fill="#fff0b7" opacity=".5"><circle cx="105" cy="912" r="30"/><circle cx="615" cy="912" r="30"/></g>
+  <!-- roof tile rhythm -->
+  <g fill="none" stroke="#6c7d8b" stroke-width="5" opacity=".65">
+    <path d="M100 790L360 605 620 790M145 790L360 637 575 790M190 790L360 668 530 790"/>
+  </g>
+</g>
+<!-- More complete platform furniture and station props -->
+<g id="platform-dressing" stroke-linejoin="round">
+  <!-- timetable board -->
+  <path d="M80 1000L185 986V1125L80 1140Z" fill="#26394b" stroke="#302b2b" stroke-width="9"/>
+  <path d="M91 1012L174 1001V1108L91 1120Z" fill="#e8d9b4" stroke="#9b7449" stroke-width="5"/>
+  <g stroke="#59616a" stroke-width="4"><path d="M102 1030L164 1022M102 1050L164 1042M102 1070L155 1062M102 1090L160 1082"/></g>
+  <!-- bench with cast iron supports -->
+  <path d="M470 1135L615 1117L625 1144L480 1162Z" fill="#75462d" stroke="#3d2c25" stroke-width="8"/>
+  <path d="M480 1160L475 1210M610 1145L615 1190" stroke="#282d34" stroke-width="12"/>
+  <path d="M470 1124L610 1106" stroke="#d8a16b" stroke-width="10"/>
+  <!-- vintage platform clock -->
+  <path d="M730 835V930" stroke="#343238" stroke-width="10"/>
+  <circle cx="730" cy="815" r="38" fill="#25364b" stroke="#29272a" stroke-width="8"/>
+  <circle cx="730" cy="815" r="28" fill="#f1dfb9" stroke="#9c7649" stroke-width="5"/>
+  <path d="M730 815V795M730 815L746 822" stroke="#4a3a2b" stroke-width="5" stroke-linecap="round"/>
+  <!-- luggage and parcel -->
+  <path d="M505 1240L590 1228V1305L505 1317Z" fill="#8a5435" stroke="#4a3026" stroke-width="8"/>
+  <path d="M525 1237V1218Q550 1198 575 1218V1231" fill="none" stroke="#4a3026" stroke-width="8"/>
+  <path d="M520 1270L580 1260" stroke="#d8ad70" stroke-width="7"/>
+</g>
+<!-- locomotive engineering details -->
+<g id="locomotive-detail-pass" fill="none" stroke-linecap="round">
+  <path d="M45 1135H315M55 1155H320" stroke="#7fa0b8" stroke-width="5" opacity=".65"/>
+  <path d="M80 1085H105V1115H80ZM280 1085H305V1115H280Z" fill="#d6a24a" stroke="#4b3426" stroke-width="5"/>
+  <path d="M155 1010V1060M165 1010V1060M175 1010V1060" stroke="#d7a14a" stroke-width="5"/>
+  <path d="M190 900Q175 850 208 830Q240 852 230 900" fill="#d9e2e1" stroke="#82959b" stroke-width="6" opacity=".75"/>
+  <path d="M205 850Q195 815 220 800Q244 822 232 850" fill="#e6eeee" stroke="#a6b8bd" stroke-width="4" opacity=".6"/>
+  <path d="M690 1000L1060 958" stroke="#eac66e" stroke-width="5" opacity=".7"/>
+</g>
+<!-- natural ground variation and layered flower/grass clumps -->
+<g id="vegetation-detail" stroke-linecap="round">
+  <g fill="#527e49"><ellipse cx="40" cy="1170" rx="48" ry="20"/><ellipse cx="105" cy="1175" rx="48" ry="18"/><ellipse cx="950" cy="1140" rx="55" ry="20"/><ellipse cx="1020" cy="1135" rx="45" ry="18"/></g>
+  <g stroke="#315d39" stroke-width="6" fill="none">
+    <path d="M30 1170l-15-50m15 50l22-54m-22 54l-34-30M95 1170l-10-45m10 45l25-50m-25 50l-28-25"/>
+    <path d="M945 1140l-14-48m14 48l24-55m-24 55l-32-28M1010 1135l-9-44m9 44l25-48"/>
+  </g>
+  <g fill="#f3d16c" stroke="#fff0c4" stroke-width="3">
+    <circle cx="44" cy="1118" r="8"/><circle cx="120" cy="1124" r="7"/><circle cx="960" cy="1087" r="8"/><circle cx="1024" cy="1090" r="7"/>
+  </g>
+  <g fill="#4d7545" opacity=".45">
+    <ellipse cx="150" cy="1530" rx="85" ry="18"/><ellipse cx="880" cy="1510" rx="100" ry="20"/>
+  </g>
+</g>
+<!-- foreground character prop: bright blue conductor whistle and hand-held glint -->
+<g id="whistle-prop" stroke="#182338" stroke-width="7" stroke-linejoin="round">
+  <path d="M165 1240L205 1225Q220 1220 228 1232L235 1244L215 1258L177 1265Z" fill="#1687e9"/>
+  <path d="M176 1237L210 1228" stroke="#9edcff" stroke-width="5" fill="none"/>
+  <circle cx="225" cy="1245" r="6" fill="#f6df9d" stroke="none"/>
+</g>
+<!-- warm rim light on character silhouettes -->
+<g fill="none" stroke="#f4c978" stroke-width="5" opacity=".48">
+  <path d="M245 825Q260 755 335 750Q420 755 440 835M650 830Q670 755 740 750Q820 755 840 835"/>
+  <path d="M250 1030Q220 1060 225 1150M650 1040Q625 1070 630 1160"/>
+</g>
+<!-- plank fasteners and perspective seams -->
+<g fill="#49362b" opacity=".75">
+  <circle cx="125" cy="1570" r="5"/><circle cx="330" cy="1545" r="5"/><circle cx="545" cy="1520" r="5"/><circle cx="760" cy="1495" r="5"/><circle cx="970" cy="1470" r="5"/>
+  <circle cx="180" cy="1785" r="5"/><circle cx="430" cy="1755" r="5"/><circle cx="690" cy="1725" r="5"/><circle cx="940" cy="1695" r="5"/>
+</g>
+
 </svg>
