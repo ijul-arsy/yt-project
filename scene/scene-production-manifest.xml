@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sceneManifest version="2.0" project="train-whistle" format="svg-xml">
+  <render width="1080" height="1920" aspect="9:16" fps="30" colorSpace="sRGB"/>
+  <style characters="2D illustrated cutout" environment="layered toon illustration" outline="bold dark ink" shading="cel and soft gradients"/>
+  <layers>
+    <layer id="01" name="sky and atmosphere" depth="background"/>
+    <layer id="02" name="mountains and valley" depth="background"/>
+    <layer id="03" name="station architecture" depth="midground"/>
+    <layer id="04" name="railway and train" depth="midground"/>
+    <layer id="05" name="platform props and vegetation" depth="midground"/>
+    <layer id="06" name="driver and station master" depth="foreground"/>
+    <layer id="07" name="whistle and final highlights" depth="foreground"/>
+  </layers>
+  <qualityGates>
+    <gate id="Q1">No empty background or unintentional blank geometry.</gate>
+    <gate id="Q2">Characters remain illustrated 2D cutouts with bold consistent outlines.</gate>
+    <gate id="Q3">Station, locomotive, track and platform have visible material and construction details.</gate>
+    <gate id="Q4">Foreground, midground and background remain visually distinct.</gate>
+    <gate id="Q5">Preview is a still-frame design check, not approval of the 70.61-second animatic.</gate>
+  </qualityGates>
+  <nextStage requires="approved-still">Animate 13 storyboard shots, camera moves and character poses; synchronize to the supplied 70.61-second voiceover.</nextStage>
+</sceneManifest>
